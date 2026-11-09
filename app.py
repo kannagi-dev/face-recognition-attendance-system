@@ -28,7 +28,6 @@ def login():
         "SELECT * FROM admins WHERE username = ?",
         (username,)
     ).fetchone()
-
     if admin and check_password_hash(admin["password"], password):
 
         conn.close()
@@ -96,24 +95,19 @@ def register_student():
     print("Confirm password received:", bool(confirm_password))
     if not student_name or not username or not password:
         return "All fields are required!"
-
     if password != confirm_password:
         return "Passwords do not match!"
-
     if len(password) < 8:
         return "Password must contain at least 8 characters!"
-
     conn = get_db_connection()
     existing = conn.execute(
         "SELECT id FROM students WHERE username = ?",
         (username,)
     ).fetchone()
-
     if existing:
         conn.close()
         return "Username already exists!"
     student_path = os.path.join("dataset", student_name)
-
     if os.path.exists(student_path):
         conn.close()
         return "Student face data already exists!"
@@ -133,35 +127,25 @@ def register_student():
             INSERT INTO students (name, username, password)
             VALUES (?, ?, ?)
             """,
-            (student_name, username, hashed_password)
-        )
-
+            (student_name, username, hashed_password))
         conn.commit()
-
     except sqlite3.IntegrityError:
         return "Username already exists!"
-
     finally:
         conn.close()
-
     return f"Student {student_name} registered successfully!"
-
 @app.route("/recognize", methods=["POST"])
 def recognize():
-
     if "user" not in session or session.get("role") != "student":
         return "Access denied!", 403
-
     expected_name = session.get("student_name")
-
     try:
         detected_name = run_recognize_face()
         if not detected_name:
             return render_template(
                 "result.html",
                 user="Unknown",
-                status="NOT MARKED"
-            )
+                status="NOT MARKED")
         if detected_name.strip().casefold() != expected_name.strip().casefold():
             return render_template(
                 "result.html",
@@ -169,25 +153,20 @@ def recognize():
                 status="NOT MARKED"
             )
         status = mark_attendance(detected_name)
-
         return render_template(
             "result.html",
             user=detected_name,
             status=status
         )
-
     except Exception as error:
         print("RECOGNITION ERROR:", error)
 
         return render_template(
             "result.html",
             user="Recognition failed",
-            status=str(error)
-        )
-
+            status=str(error))
 @app.route("/logout")
 def logout():
-
     session.clear()
     return redirect(url_for("home"))
 if __name__ == "__main__":
