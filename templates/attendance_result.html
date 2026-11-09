@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Result</title>
+
+    <style>
+        body {
+            background: #020617;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 450px;
+            padding: 45px;
+            text-align: center;
+            background: #111827;
+            border: 2px solid #38bdf8;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+        }
+
+        h2 {
+            color: #38bdf8;
+        }
+
+        p {
+            color: #e5e7eb;
+            margin: 25px 0;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: #22d3ee;
+            color: #020617;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>SMART PRESENCE!</h2>
+
+        <p>{{ message }}</p>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,7 +1,8 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title> Result</title>
+    <title>Attendance Result</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -13,49 +14,48 @@
         }
 
         .container {
-            background-color: white;
+            background: white;
             padding: 30px 50px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             text-align: center;
         }
 
-        h1 {
-            color: #333;
-        }
+        h1 { color: #333; }
 
         .name {
             font-size: 22px;
             margin-top: 20px;
         }
 
-        .status-present {
+        .status {
             font-size: 20px;
             margin-top: 10px;
-            color: green;
             font-weight: bold;
         }
 
-        .status-unknown {
-            font-size: 20px;
-            margin-top: 10px;
-            color: red;
-            font-weight: bold;
-        }
+        .success { color: green; }
+        .failure { color: red; }
     </style>
 </head>
-<body>
 
+<body>
 <div class="container">
+
     <h1>Attendance Result</h1>
+
     <div class="name">Name: {{ user }}</div>
 
-    {% if name != "Unknown" %}
-        <div class="status-present">Status: PRESENT ✅</div>
+    {% if status == "PRESENT" or status == "ALREADY PRESENT" %}
+        <div class="status success">
+            Status: {{ status }} ✅
+        </div>
     {% else %}
-        <div class="status-unknown">Status: Not Recognized ❌</div>
+        <div class="status failure">
+            Status: {{ status }} ❌
+        </div>
     {% endif %}
-</div>
 
+</div>
 </body>
 </html>

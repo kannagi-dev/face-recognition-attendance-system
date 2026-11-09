@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Presence - Face Recognition</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #020617;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 600px;
+            padding: 45px;
+            border: 2px solid #38bdf8;
+            border-radius: 16px;
+            background: #0b1120;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #9ca3af;
+            margin-top: 15px;
+        }
+
+        .loader {
+            width: 45px;
+            height: 45px;
+            margin: 30px auto;
+            border: 4px solid #334155;
+            border-top: 4px solid #38bdf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>SMART PRESENCE!</h1>
+
+        <h2>Face Recognition</h2>
+
+        <div class="loader"></div>
+
+        <p>Opening camera...</p>
+        <p>Please look at the camera.</p>
+        <p>Attendance will be marked after successful face verification.</p>
+    </div>
+
+    <form id="recognitionForm" action="/recognize" method="POST">
+    </form>
+
+    <script>
+        window.onload = function () {
+            document.getElementById("recognitionForm").submit();
+        };
+    </script>
+
+</body>
+</html>
