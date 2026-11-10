@@ -19,73 +19,52 @@ def home():
     return render_template("pro.html")
 @app.route("/login", methods=["POST"])
 def login():
-
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
-
     conn = get_db_connection()
     admin = conn.execute(
         "SELECT * FROM admins WHERE username = ?",
         (username,)
     ).fetchone()
     if admin and check_password_hash(admin["password"], password):
-
         conn.close()
-
         session.clear()
         session["user"] = username
         session["role"] = "admin"
-
         return redirect(url_for("add_student"))
-
-    # Check student login
     student = conn.execute(
         "SELECT * FROM students WHERE username = ?",
         (username,)
     ).fetchone()
-
     conn.close()
-
     if student and check_password_hash(student["password"], password):
-
         session.clear()
         session["user"] = username
         session["role"] = "student"
         session["student_name"] = student["name"]
-
         return redirect(url_for("face"))
-
     return "Invalid username or password!"
 @app.route("/face")
 def face():
-
     if "user" not in session:
         return redirect(url_for("home"))
-
     if session.get("role") != "student":
         return "Access denied!", 403
-
     return render_template("camera.html")
 @app.route("/add-student", methods=["GET"])
 def add_student():
-
     if "user" not in session:
         return redirect(url_for("home"))
-
     if session.get("role") != "admin":
         return "Access denied!", 403
-
     return render_template("add_student.html")
 @app.route("/add-student", methods=["POST"])
 def register_student():
-
     if "user" not in session or session.get("role") != "admin":
         return "Access denied!", 403
-
     student_name = secure_filename(
         request.form.get("student_name", "").strip().lower()
     )
-
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
     confirm_password = request.form.get("confirm_password", "")
