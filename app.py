@@ -1,4 +1,5 @@
 
+
 from flask import Flask, render_template, request, redirect, url_for, session
 from face_recognition import run_recognize_face, mark_attendance
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -151,7 +152,7 @@ def logout():
 if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
-        port=5000,
+        port=5003,
         debug=True,
         use_reloader=False
     )

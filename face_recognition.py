@@ -181,7 +181,7 @@ def mark_attendance(recognized_name):
         existing = cursor.fetchone()
 
         if existing:
-            return "ALREADY PRESENT"
+            return "PRESENT"
 
         cursor.execute(
             """
